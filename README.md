@@ -14,3 +14,8 @@ It prepares each assembly line into a simple format for further processing.
 Anushka Sudhir Joshi 25111027
 
 This file checks whether the given mnemonic is valid or not. It also checks how many operands are required for each instruction and makes sure the correct number of operands is given.
+
+
+Ashish Kailas Shekade 25111051
+
+This project can be used as a basic component of an assembler or assembly-language instruction validator to ensure that only supported 32-bit registers are used.
