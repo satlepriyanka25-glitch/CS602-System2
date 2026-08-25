@@ -9,3 +9,8 @@ Mrunalini Maahendra Padir 25111039
 This file preprocesses assembly code before encoding.
 It removes comments, separates the mnemonic and operands, and converts them to uppercase.
 It prepares each assembly line into a simple format for further processing.
+
+
+Anushka Sudhir Joshi 25111027
+
+This file checks whether the given mnemonic is valid or not. It also checks how many operands are required for each instruction and makes sure the correct number of operands is given.
