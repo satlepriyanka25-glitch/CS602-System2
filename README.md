@@ -19,3 +19,14 @@ This file checks whether the given mnemonic is valid or not. It also checks how 
 Ashish Kailas Shekade 25111051
 
 This project can be used as a basic component of an assembler or assembly-language instruction validator to ensure that only supported 32-bit registers are used.
+
+
+Priyanka Kalyan Satle (25111049)
+
+This program is to check a sample 32-bit x86 (IA-32)assembly program using a opcode file.
+This program takes two input files,one for the opcode(.txt) and second for the assembly program (.asm).It checks whether the mnemonic is  is present in the opcode file and checks the number of operands.
+If the mnemonic is not found pr the number of operands is wrong ,it shows an error. 
+
+
+
+
