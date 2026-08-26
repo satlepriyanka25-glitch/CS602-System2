@@ -1,0 +1,20 @@
+ Mnemonics  Opcode  Operand 1  Operand 2  Mod R/M
+ 
+ MOV        89/r    r/m32      r32        Yes     
+ MOV        C7/0    r/m32      imm32      Yes     
+ ADD        01/r    r/m32      r32        Yes     
+ ADD        81/0    r/m32      imm32      Yes     
+ SUB        29/r    r/m32      r32        Yes     
+ SUB        81/5    r/m32      imm32      Yes     
+ CMP        39/r    r/m32      r32        Yes     
+ CMP        81/7    r/m32      imm32      Yes     
+ XOR        31/r    r/m32      r32        Yes     
+ XOR        81/6    r/m32      imm32      Yes    
+ OR         09/r    r/m32      r32        Yes    
+ OR         81/1    r/m32      imm32      Yes     
+ AND        21/r    r/m32       r32       Yes     
+ AND        81/4    r/m32      imm32      Yes     
+ INC        FF/0    r/m32       —         Yes     
+ DEC        FF/1    r/m32       —         Yes     
+ MUL        F7/4    r/m32       —         Yes     
+ DIV        F7/6    r/m32       —         Yes     
