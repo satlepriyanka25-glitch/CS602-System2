@@ -5,7 +5,6 @@
 #include <vector>
 #include <sstream>
 #include <cctype>
-
 using namespace std;
 
 struct ParsedLine
@@ -17,11 +16,14 @@ struct ParsedLine
 ParsedLine preprocess(string line)
 {
     ParsedLine result;
-
     size_t pos = line.find(';');
 
     if (pos != string::npos)
         line = line.substr(0, pos);
+    pos = line.find(':');
+
+    if (pos != string::npos)
+        line = line.substr(pos + 1);
     for (char &c : line)
     {
         if (c == ',')
@@ -30,7 +32,9 @@ ParsedLine preprocess(string line)
 
     string word;
     stringstream ss(line);
+
     ss >> result.mnemonic;
+
     while (ss >> word)
         result.operands.push_back(word);
     for (char &c : result.mnemonic)
@@ -44,5 +48,4 @@ ParsedLine preprocess(string line)
 
     return result;
 }
-
 #endif
