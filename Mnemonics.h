@@ -3,41 +3,25 @@
 
 #include <string>
 #include <vector>
+#include <set>
 using namespace std;
 
-bool isValidMnemonic(string mnemonic)
+struct OpcodeEntry
 {
-    string instructions[] = {
-        "MOV", "ADD", "SUB", "CMP",
-        "XOR", "OR", "AND",
-        "INC", "DEC", "MUL", "DIV"
-    };
+    string mnemonic;
+    string opcode;
+    string operand1;
+    string operand2;
+};
 
-    for (string instruction : instructions)
+bool isMnemonicInTable(string mnemonic, vector<OpcodeEntry> table)
+{
+    for (OpcodeEntry entry : table)
     {
-        if (mnemonic == instruction)
+        if (entry.mnemonic == mnemonic)
             return true;
     }
 
     return false;
 }
-
-int expectedOperands(string mnemonic)
-{
-    if (mnemonic == "INC" ||
-        mnemonic == "DEC" ||
-        mnemonic == "MUL" ||
-        mnemonic == "DIV")
-    {
-        return 1;
-    }
-
-    return 2;
-}
-
-bool checkOperandCount(string mnemonic, vector<string> operands)
-{
-    return operands.size() == expectedOperands(mnemonic);
-}
-
 #endif
