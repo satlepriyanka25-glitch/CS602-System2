@@ -13,7 +13,8 @@ The processed line is then ready for further assembly and machine-code generatio
 
 Anushka Sudhir Joshi 25111027
 
-This file checks whether the given mnemonic is valid or not. It also checks how many operands are required for each instruction and makes sure the correct number of operands is given.
+This file checks whether a given mnemonic is valid and present in the opcode table.
+It also verifies the required operands for each instruction and ensures the correct number is provided.
 
 
 Ashish Kailas Shekade 25111051
