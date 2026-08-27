@@ -4,7 +4,7 @@ The assembler performs Pass 1 for symbol/address calculation and Pass 2 for gene
 The final machine code is generated in Little-Endian format.
 
 
-Mrunalini Maahendra Padir 25111039
+Mrunalini Mahendra Padir 25111039
 
 This file prepares assembly code before the main processing.
 It removes comments and labels, separates the mnemonic and operands, and converts them to uppercase.
