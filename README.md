@@ -6,9 +6,9 @@ The final machine code is generated in Little-Endian format.
 
 Mrunalini Maahendra Padir 25111039
 
-This file preprocesses assembly code before encoding.
-It removes comments, separates the mnemonic and operands, and converts them to uppercase.
-It prepares each assembly line into a simple format for further processing.
+This file prepares assembly code before the main processing.
+It removes comments and labels, separates the mnemonic and operands, and converts them to uppercase.
+The processed line is then ready for further assembly and machine-code generation.
 
 
 Anushka Sudhir Joshi 25111027
