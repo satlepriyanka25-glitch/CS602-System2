@@ -29,5 +29,10 @@ This program takes two input files,one for the opcode(.txt) and second for the a
 If the mnemonic is not found pr the number of operands is wrong ,it shows an error. 
 
 
+Mrunalini Mahendra Padir 25111039
+
+This file is used to preprocess the assembly code before further processing.
+It removes comments and labels, separates the mnemonic and operands, and cleans the input format.
+It also handles multiple operands properly so the instruction can be processed easily later.
 
 
