@@ -1,0 +1,112 @@
+#ifndef PREPROCESSOR_H
+#define PREPROCESSOR_H
+
+#include <iostream>
+#include <string>
+#include <sstream>
+#include <vector>
+#include <algorithm>
+#include <cctype>
+
+using namespace std;
+
+string trim(string text)
+{
+    while (!text.empty() && isspace(text.front()))
+        text.erase(text.begin());
+
+    while (!text.empty() && isspace(text.back()))
+        text.pop_back();
+
+    return text;
+}
+
+string toUpper(string text)
+{
+    for (char &ch : text)
+        ch = toupper(ch);
+
+    return text;
+}
+
+string removeComment(string line)
+{
+    size_t position = line.find(';');
+
+    if (position != string::npos)
+        line = line.substr(0, position);
+
+    return trim(line);
+}
+
+struct Instruction
+{
+    string mnemonic;
+    vector<string> operands;
+};
+
+vector<string> splitOperands(string text)
+{
+    vector<string> result;
+    string current;
+
+    for (char ch : text)
+    {
+        if (ch == ',')
+        {
+            current = trim(current);
+
+            if (!current.empty())
+                result.push_back(current);
+
+            current.clear();
+        }
+        else
+        {
+            current += ch;
+        }
+    }
+
+    current = trim(current);
+
+    if (!current.empty())
+        result.push_back(current);
+
+    return result;
+}
+
+Instruction parseInstruction(string line)
+{
+    Instruction instruction;
+
+    line = removeComment(line);
+
+    if (line.empty())
+        return instruction;
+
+    size_t colon = line.find(':');
+
+    if (colon != string::npos)
+    {
+        line = trim(line.substr(colon + 1));
+
+        if (line.empty())
+            return instruction;
+    }
+
+    stringstream ss(line);
+
+    ss >> instruction.mnemonic;
+
+    string rest;
+    getline(ss, rest);
+
+    rest = trim(rest);
+
+    if (!rest.empty())
+        instruction.operands = splitOperands(rest);
+
+    return instruction;
+}
+
+#endif
