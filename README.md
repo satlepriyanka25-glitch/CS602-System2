@@ -13,9 +13,7 @@ The processed line is then ready for further assembly and machine-code generatio
 
 Anushka Sudhir Joshi 25111027
 
-This file checks whether a given mnemonic is valid and present in the opcode table.
-It also verifies the required operands for each instruction and ensures the correct number is provided.
-
+This file is used to convert assembly data directives into the corresponding hexadecimal byte representation.
 
 Ashish Kailas Shekade 25111051
 
