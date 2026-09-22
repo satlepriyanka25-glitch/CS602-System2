@@ -13,7 +13,7 @@ The processed line is then ready for further assembly and machine-code generatio
 
 Anushka Sudhir Joshi 25111027
 
-This file is used to convert assembly data directives into the corresponding hexadecimal byte representation.
+This program is used to validate assembly language mnemonics and check the expected number of operands for each instruction.
 
 Ashish Kailas Shekade 25111051
 
@@ -33,4 +33,10 @@ This file is used to preprocess the assembly code before further processing.
 It removes comments and labels, separates the mnemonic and operands, and cleans the input format.
 It also handles multiple operands properly so the instruction can be processed easily later.
 
+Anushka Sudhir Joshi 25111027
 
+This file is used to convert assembly data directives into the corresponding hexadecimal byte representation.
+
+Ashish Kailas Shekade 25111051
+
+This program performs subtraction of two integer values using x86 Assembly language.
