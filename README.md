@@ -59,6 +59,12 @@ Removes comments starting with a semicolon (`;`).
 
 
 
+Mrunalini Mahendra Padir 25111039
+
+This file contains C++ functions to trim spaces, convert decimal and hexadecimal numbers, split data values, identify data directive sizes (`DB`, `DW`, `DD`), and calculate the memory size required for data values.
+
+
+
 Anushka Sudhir Joshi 25111027
 
 This file creates and displays a Symbol Table from an assembly code :
