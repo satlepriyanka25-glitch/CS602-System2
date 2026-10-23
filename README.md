@@ -44,6 +44,21 @@ Ashish Kailas Shekade 25111051
 This program performs subtraction of two integer values using x86 Assembly language.
 
 
+
+Priyanka Kalyan Satle (25111049)
+
+- Preprocessor Header File in C++
+This file contains three functions used to clean and process assembly language instructions.This code prepares assembly instructions before checking them for errors.
+-Functions
+1. trim()
+Removes extra spaces from the beginning and end of a string.
+2. toUpper()
+Converts lowercase letters into uppercase letters.
+3. removeComment() 
+Removes comments starting with a semicolon (`;`).
+
+
+
 Anushka Sudhir Joshi 25111027
 
 This file creates and displays a Symbol Table from an assembly code :
