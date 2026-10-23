@@ -71,3 +71,9 @@ This file creates and displays a Symbol Table from an assembly code :
 createSymbolTable() reads the assembly file and stores symbol details like name, size, value, address, section, and status.
 displaySymbolTable() displays all symbol details in table format.
 It handles variables, labels, global symbols, and external symbols.
+
+
+
+Ashish Kailas Shekade 25111051
+
+This program creates a symbol table from the "input.asm" file and displays it using functions defined in "symbolTable.h".
