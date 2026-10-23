@@ -33,10 +33,20 @@ This file is used to preprocess the assembly code before further processing.
 It removes comments and labels, separates the mnemonic and operands, and cleans the input format.
 It also handles multiple operands properly so the instruction can be processed easily later.
 
+
 Anushka Sudhir Joshi 25111027
 
 This file is used to convert assembly data directives into the corresponding hexadecimal byte representation.
 
+
 Ashish Kailas Shekade 25111051
 
 This program performs subtraction of two integer values using x86 Assembly language.
+
+
+Anushka Sudhir Joshi 25111027
+
+This file creates and displays a Symbol Table from an assembly code :
+createSymbolTable() reads the assembly file and stores symbol details like name, size, value, address, section, and status.
+displaySymbolTable() displays all symbol details in table format.
+It handles variables, labels, global symbols, and external symbols.
