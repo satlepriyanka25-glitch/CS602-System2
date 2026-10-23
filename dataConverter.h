@@ -6,7 +6,6 @@
 #include <vector>
 #include <sstream>
 #include <iomanip>
-#include <cstdlib>
 #include <cctype>
 
 using namespace std;
@@ -20,30 +19,6 @@ string dataTrim(string text)
         text.pop_back();
 
     return text;
-}
-
-bool isNumber(string text)
-{
-    text = dataTrim(text);
-
-    if (text.empty())
-        return false;
-
-    int start = 0;
-
-    if (text[0] == '-' || text[0] == '+')
-        start = 1;
-
-    if (start >= (int)text.size())
-        return false;
-
-    for (int i = start; i < (int)text.size(); i++)
-    {
-        if (!isdigit(text[i]))
-            return false;
-    }
-
-    return true;
 }
 
 long long getNumber(string text)
@@ -67,43 +42,9 @@ long long getNumber(string text)
     return stoll(text);
 }
 
-void printByte(int value)
-{
-    cout << uppercase
-         << hex
-         << setw(2)
-         << setfill('0')
-         << (value & 0xFF)
-         << " ";
-}
-
-void convertNumber(long long value, int size)
-{
-    for (int i = 0; i < size; i++)
-    {
-        printByte((value >> (8 * i)) & 0xFF);
-    }
-}
-
-void convertString(string text)
-{
-    if (text.size() >= 2 &&
-        text.front() == '"' &&
-        text.back() == '"')
-    {
-        text = text.substr(1, text.size() - 2);
-    }
-
-    for (char ch : text)
-    {
-        printByte((unsigned char)ch);
-    }
-}
-
 vector<string> splitDataValues(string text)
 {
     vector<string> values;
-
     string current;
     bool insideString = false;
 
@@ -137,41 +78,25 @@ vector<string> splitDataValues(string text)
     return values;
 }
 
-void convertDataLine(string line)
+int getDataSize(string directive)
 {
-    line = dataTrim(line);
-
-    if (line.empty())
-        return;
-
-    stringstream ss(line);
-
-    string name;
-    string directive;
-
-    ss >> name;
-    ss >> directive;
-
-    if (directive.empty())
-        return;
-
-    string values;
-    getline(ss, values);
-
-    values = dataTrim(values);
-
-    int size = 0;
-
     if (directive == "DB" || directive == "db")
-        size = 1;
-    else if (directive == "DW" || directive == "dw")
-        size = 2;
-    else if (directive == "DD" || directive == "dd")
-        size = 4;
-    else
-        return;
+        return 1;
 
+    if (directive == "DW" || directive == "dw")
+        return 2;
+
+    if (directive == "DD" || directive == "dd")
+        return 4;
+
+    return 0;
+}
+
+int getValueSize(string values, int dataSize)
+{
     vector<string> parts = splitDataValues(values);
+
+    int total = 0;
 
     for (string part : parts)
     {
@@ -182,22 +107,20 @@ void convertDataLine(string line)
 
         if (part.front() == '"' && part.back() == '"')
         {
-            convertString(part);
+            total += part.size() - 2;
         }
         else
         {
-            try
-            {
-                long long value = getNumber(part);
-                convertNumber(value, size);
-            }
-            catch (...)
-            {
-            }
+            total += dataSize;
         }
     }
 
-    cout << endl;
+    return total;
+}
+
+string getValue(string values)
+{
+    return dataTrim(values);
 }
 
 #endif
