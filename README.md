@@ -77,3 +77,13 @@ It handles variables, labels, global symbols, and external symbols.
 Ashish Kailas Shekade 25111051
 
 This program creates a symbol table from the "input.asm" file and displays it using functions defined in "symbolTable.h".
+
+
+Anushka Sudhir Joshi 25111027
+
+ In flagRegister.h four flags of the Intel EFLAGS register using C++.
+ CF (Carry Flag): Checks carry or borrow in arithmetic operations.
+ ZF (Zero Flag): Checks whether the result is zero.
+ SF (Sign Flag): Checks the sign bit of the result.
+ OF (Overflow Flag): Checks signed arithmetic overflow.
+ It contains functions to calculate flags after addition (ADD) and subtraction (SUB). It also displays the flag values.
