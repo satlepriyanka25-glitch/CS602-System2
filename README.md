@@ -85,5 +85,16 @@ Anushka Sudhir Joshi 25111027
  CF (Carry Flag): Checks carry or borrow in arithmetic operations.
  ZF (Zero Flag): Checks whether the result is zero.
  SF (Sign Flag): Checks the sign bit of the result.
- OF (Overflow Flag): Checks signed arithmetic overflow.
+
+
+Priyanka Kalyan Satle (25111049)
+
+This file is the main part of the EFLAGS. It displays a menu with three options.
+1. Display Symbol Table: Displays the symbols from input.asm.
+2. Demonstrate EFLAGS:Shows flag calculations for the addition and subtraction.
+3. Calculate Flags:Allows the user to enter numbers and calculate flags for the ADD and SUB operations.
+-It uses symbolTable.h to display the symbol table and flagRegister.h to calculate and display the four flags: CF, ZF, SF, and OF.
+ 
+ 
+ ed arithmetic overflow.
  It contains functions to calculate flags after addition (ADD) and subtraction (SUB). It also displays the flag values.
